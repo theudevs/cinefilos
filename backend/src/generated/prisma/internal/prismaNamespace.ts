@@ -400,6 +400,9 @@ export const ModelName = {
   User: 'User',
   Sala: 'Sala',
   Filme: 'Filme',
+  FilmeOutbox: 'FilmeOutbox',
+  FilmeNotificacao: 'FilmeNotificacao',
+  FilmeEventoRejeitado: 'FilmeEventoRejeitado',
   Sessao: 'Sessao',
   Poltrona: 'Poltrona',
   Ingresso: 'Ingresso',
@@ -422,7 +425,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "sala" | "filme" | "sessao" | "poltrona" | "ingresso" | "pedido" | "ocupacaoPoltrona" | "produto" | "pedidoProduto"
+    modelProps: "user" | "sala" | "filme" | "filmeOutbox" | "filmeNotificacao" | "filmeEventoRejeitado" | "sessao" | "poltrona" | "ingresso" | "pedido" | "ocupacaoPoltrona" | "produto" | "pedidoProduto"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -645,6 +648,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.FilmeCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.FilmeCountAggregateOutputType> | number
+        }
+      }
+    }
+    FilmeOutbox: {
+      payload: Prisma.$FilmeOutboxPayload<ExtArgs>
+      fields: Prisma.FilmeOutboxFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FilmeOutboxFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeOutboxPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FilmeOutboxFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeOutboxPayload>
+        }
+        findFirst: {
+          args: Prisma.FilmeOutboxFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeOutboxPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FilmeOutboxFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeOutboxPayload>
+        }
+        findMany: {
+          args: Prisma.FilmeOutboxFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeOutboxPayload>[]
+        }
+        create: {
+          args: Prisma.FilmeOutboxCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeOutboxPayload>
+        }
+        createMany: {
+          args: Prisma.FilmeOutboxCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FilmeOutboxCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeOutboxPayload>[]
+        }
+        delete: {
+          args: Prisma.FilmeOutboxDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeOutboxPayload>
+        }
+        update: {
+          args: Prisma.FilmeOutboxUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeOutboxPayload>
+        }
+        deleteMany: {
+          args: Prisma.FilmeOutboxDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FilmeOutboxUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FilmeOutboxUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeOutboxPayload>[]
+        }
+        upsert: {
+          args: Prisma.FilmeOutboxUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeOutboxPayload>
+        }
+        aggregate: {
+          args: Prisma.FilmeOutboxAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFilmeOutbox>
+        }
+        groupBy: {
+          args: Prisma.FilmeOutboxGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FilmeOutboxGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FilmeOutboxCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FilmeOutboxCountAggregateOutputType> | number
+        }
+      }
+    }
+    FilmeNotificacao: {
+      payload: Prisma.$FilmeNotificacaoPayload<ExtArgs>
+      fields: Prisma.FilmeNotificacaoFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FilmeNotificacaoFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeNotificacaoPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FilmeNotificacaoFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeNotificacaoPayload>
+        }
+        findFirst: {
+          args: Prisma.FilmeNotificacaoFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeNotificacaoPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FilmeNotificacaoFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeNotificacaoPayload>
+        }
+        findMany: {
+          args: Prisma.FilmeNotificacaoFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeNotificacaoPayload>[]
+        }
+        create: {
+          args: Prisma.FilmeNotificacaoCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeNotificacaoPayload>
+        }
+        createMany: {
+          args: Prisma.FilmeNotificacaoCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FilmeNotificacaoCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeNotificacaoPayload>[]
+        }
+        delete: {
+          args: Prisma.FilmeNotificacaoDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeNotificacaoPayload>
+        }
+        update: {
+          args: Prisma.FilmeNotificacaoUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeNotificacaoPayload>
+        }
+        deleteMany: {
+          args: Prisma.FilmeNotificacaoDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FilmeNotificacaoUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FilmeNotificacaoUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeNotificacaoPayload>[]
+        }
+        upsert: {
+          args: Prisma.FilmeNotificacaoUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeNotificacaoPayload>
+        }
+        aggregate: {
+          args: Prisma.FilmeNotificacaoAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFilmeNotificacao>
+        }
+        groupBy: {
+          args: Prisma.FilmeNotificacaoGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FilmeNotificacaoGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FilmeNotificacaoCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FilmeNotificacaoCountAggregateOutputType> | number
+        }
+      }
+    }
+    FilmeEventoRejeitado: {
+      payload: Prisma.$FilmeEventoRejeitadoPayload<ExtArgs>
+      fields: Prisma.FilmeEventoRejeitadoFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FilmeEventoRejeitadoFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeEventoRejeitadoPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FilmeEventoRejeitadoFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeEventoRejeitadoPayload>
+        }
+        findFirst: {
+          args: Prisma.FilmeEventoRejeitadoFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeEventoRejeitadoPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FilmeEventoRejeitadoFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeEventoRejeitadoPayload>
+        }
+        findMany: {
+          args: Prisma.FilmeEventoRejeitadoFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeEventoRejeitadoPayload>[]
+        }
+        create: {
+          args: Prisma.FilmeEventoRejeitadoCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeEventoRejeitadoPayload>
+        }
+        createMany: {
+          args: Prisma.FilmeEventoRejeitadoCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FilmeEventoRejeitadoCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeEventoRejeitadoPayload>[]
+        }
+        delete: {
+          args: Prisma.FilmeEventoRejeitadoDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeEventoRejeitadoPayload>
+        }
+        update: {
+          args: Prisma.FilmeEventoRejeitadoUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeEventoRejeitadoPayload>
+        }
+        deleteMany: {
+          args: Prisma.FilmeEventoRejeitadoDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FilmeEventoRejeitadoUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FilmeEventoRejeitadoUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeEventoRejeitadoPayload>[]
+        }
+        upsert: {
+          args: Prisma.FilmeEventoRejeitadoUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FilmeEventoRejeitadoPayload>
+        }
+        aggregate: {
+          args: Prisma.FilmeEventoRejeitadoAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFilmeEventoRejeitado>
+        }
+        groupBy: {
+          args: Prisma.FilmeEventoRejeitadoGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FilmeEventoRejeitadoGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FilmeEventoRejeitadoCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FilmeEventoRejeitadoCountAggregateOutputType> | number
         }
       }
     }
@@ -1249,6 +1474,46 @@ export const FilmeScalarFieldEnum = {
 export type FilmeScalarFieldEnum = (typeof FilmeScalarFieldEnum)[keyof typeof FilmeScalarFieldEnum]
 
 
+export const FilmeOutboxScalarFieldEnum = {
+  eventId: 'eventId',
+  filmeId: 'filmeId',
+  tipo: 'tipo',
+  versao: 'versao',
+  payload: 'payload',
+  criadoEm: 'criadoEm',
+  publicadoEm: 'publicadoEm',
+  tentativas: 'tentativas',
+  proximaTentativaEm: 'proximaTentativaEm',
+  leaseAte: 'leaseAte',
+  leaseId: 'leaseId'
+} as const
+
+export type FilmeOutboxScalarFieldEnum = (typeof FilmeOutboxScalarFieldEnum)[keyof typeof FilmeOutboxScalarFieldEnum]
+
+
+export const FilmeNotificacaoScalarFieldEnum = {
+  eventId: 'eventId',
+  filmeId: 'filmeId',
+  titulo: 'titulo',
+  ocorridoEm: 'ocorridoEm',
+  projetadoEm: 'projetadoEm',
+  offset: 'offset'
+} as const
+
+export type FilmeNotificacaoScalarFieldEnum = (typeof FilmeNotificacaoScalarFieldEnum)[keyof typeof FilmeNotificacaoScalarFieldEnum]
+
+
+export const FilmeEventoRejeitadoScalarFieldEnum = {
+  topico: 'topico',
+  particao: 'particao',
+  offset: 'offset',
+  motivo: 'motivo',
+  recebidoEm: 'recebidoEm'
+} as const
+
+export type FilmeEventoRejeitadoScalarFieldEnum = (typeof FilmeEventoRejeitadoScalarFieldEnum)[keyof typeof FilmeEventoRejeitadoScalarFieldEnum]
+
+
 export const SessaoScalarFieldEnum = {
   id: 'id',
   horarioExibicao: 'horarioExibicao',
@@ -1349,6 +1614,13 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
@@ -1363,6 +1635,15 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 
@@ -1438,6 +1719,34 @@ export type EnumGeneroFilmeFieldRefInput<$PrismaModel> = FieldRefInputType<$Pris
  * Reference to a field of type 'GeneroFilme[]'
  */
 export type ListEnumGeneroFilmeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GeneroFilme[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
+ * Reference to a field of type 'BigInt'
+ */
+export type BigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt'>
+    
+
+
+/**
+ * Reference to a field of type 'BigInt[]'
+ */
+export type ListBigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt[]'>
     
 
 
@@ -1685,6 +1994,9 @@ export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   sala?: Prisma.SalaOmit
   filme?: Prisma.FilmeOmit
+  filmeOutbox?: Prisma.FilmeOutboxOmit
+  filmeNotificacao?: Prisma.FilmeNotificacaoOmit
+  filmeEventoRejeitado?: Prisma.FilmeEventoRejeitadoOmit
   sessao?: Prisma.SessaoOmit
   poltrona?: Prisma.PoltronaOmit
   ingresso?: Prisma.IngressoOmit
