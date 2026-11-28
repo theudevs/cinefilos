@@ -98,8 +98,8 @@ O cliente do Cinéfilos precisa consultar a programação e comprar ingressos e 
 
 **Acceptance Criteria**:
 
-1. WHEN o cliente abre a etapa de produtos THEN o aplicativo SHALL oferecer somente itens ativos retornados pela API, identificando os do tipo COMBO.
-2. WHEN o cliente ajusta a quantidade de um combo ou o remove THEN o aplicativo SHALL refletir a seleção no resumo.
+1. WHEN o cliente abre a etapa de produtos THEN o aplicativo SHALL oferecer somente itens ativos retornados pela API, identificar os do tipo COMBO e mostrar a imagem cadastrada ou um substituto quando ausente ou inválida.
+2. WHEN o cliente ajusta a quantidade de um combo pelos controles compactos `−` e `+` THEN o aplicativo SHALL manter o contador visível e refletir a seleção no resumo, inclusive quando removida.
 3. WHEN o cliente conclui um checkout com ingresso e combo THEN a API SHALL persistir o combo com quantidade, valor unitário e subtotal do servidor no mesmo pedido.
 
 **Independent Test**: Usar um combo ativo e outro desativado, alterar a quantidade do ativo e conferir os itens no pedido retornado.

@@ -26,6 +26,13 @@ Cliente mobile de um único cinema. Catálogo, sessões, autenticação, checkou
 | Q3 | “Android com Expo Go” | Validação da entrega em Android físico e uso do emulador para verificações repetíveis. |
 | Q4 | “Bloquear no horário de início” | Novas compras e reservas são bloqueadas se o relógio da API atingir a hora da sessão. Aplica-se à criação de pedidos. |
 
+### Interface confirmada no Android em 2026-11-20
+
+| ID | Decisão do usuário | Implicação |
+| --- | --- | --- |
+| Q5 | O mapa original de poltronas, com todas as fileiras visíveis e rolagem horizontal própria, ficou melhor que a alternativa por fileiras expansíveis. | Preservar o mapa original e seus rótulos/estados acessíveis, sem rolagem horizontal da tela inteira. |
+| Q6 | Mostrar a imagem cadastrada do combo e usar controles compactos `− quantidade +` no lugar dos dois botões grandes. | Renderizar `imagemUrl` da API com substituto quando faltar ou falhar; manter contador, ação de adicionar/remover e alvo de toque acessível. |
+
 ### Agent's Discretion
 
 Escolhas técnicas constam como propostas em [design.md](design.md), sujeitas à revisão pedida. A seleção de provas e comandos futuros está em [tasks.md](tasks.md).
