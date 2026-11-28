@@ -6,6 +6,123 @@ import { PedidosService } from './pedidos.service';
 import { OCUPACAO_POLTRONA_CONFLICT_MESSAGE } from './ocupacao-poltrona-conflict';
 
 describe('PedidosService', () => {
+  it('cota ingresso e combo com preços do banco sem gravar', async () => {
+    const write = jest.fn();
+    const service = new PedidosService({
+      sessao: {
+        findUnique: jest.fn().mockResolvedValue({
+          id: 20,
+          salaId: 30,
+          horarioExibicao: new Date(Date.now() + 60_000),
+          valorInteira: 25,
+          valorMeia: 12.5,
+        }),
+      },
+      poltrona: {
+        findUnique: jest.fn().mockResolvedValue({ id: 40, salaId: 30 }),
+      },
+      produto: {
+        findUnique: jest
+          .fn()
+          .mockResolvedValue({ id: 50, ativo: true, valorUnitario: 8.5 }),
+      },
+      $transaction: write,
+    } as unknown as PrismaService);
+    await expect(
+      service.quote({
+        ingressos: [
+          { sessaoId: 20, poltronaId: 40, tipo: TipoIngresso.INTEIRA },
+        ],
+        produtos: [{ produtoId: 50, quantidade: 2 }],
+      }),
+    ).resolves.toEqual({
+      ingressos: [
+        {
+          sessaoId: 20,
+          poltronaId: 40,
+          tipo: TipoIngresso.INTEIRA,
+          valor: '25.00',
+        },
+      ],
+      produtos: [
+        {
+          produtoId: 50,
+          quantidade: 2,
+          valorUnitario: '8.50',
+          subtotal: '17.00',
+        },
+      ],
+      valorTotal: '42.00',
+    });
+    expect(write).not.toHaveBeenCalled();
+  });
+
+  it('rejeita criação se a sessão iniciar entre preparação e transação', async () => {
+    const pedidoCreate = jest.fn();
+    const transactionClient = {
+      sessao: { count: jest.fn().mockResolvedValue(0) },
+      pedido: { create: pedidoCreate },
+    };
+    const service = new PedidosService({
+      user: { findUnique: jest.fn().mockResolvedValue({ id: 10 }) },
+      sessao: {
+        findUnique: jest.fn().mockResolvedValue({
+          id: 20,
+          salaId: 30,
+          horarioExibicao: new Date(Date.now() + 60_000),
+          valorInteira: 25,
+          valorMeia: 12.5,
+        }),
+      },
+      poltrona: {
+        findUnique: jest.fn().mockResolvedValue({ id: 40, salaId: 30 }),
+      },
+      $transaction: jest.fn(
+        (callback: (client: typeof transactionClient) => Promise<unknown>) =>
+          callback(transactionClient),
+      ),
+    } as unknown as PrismaService);
+    await expect(
+      service.create(
+        {
+          ingressos: [
+            { sessaoId: 20, poltronaId: 40, tipo: TipoIngresso.INTEIRA },
+          ],
+        },
+        10,
+      ),
+    ).rejects.toMatchObject({
+      status: 409,
+      response: { code: 'SESSAO_INICIADA' },
+    });
+    expect(pedidoCreate).not.toHaveBeenCalled();
+  });
+
+  it('rejeita cotação exatamente no horário de início', async () => {
+    const now = new Date();
+    const service = new PedidosService({
+      sessao: {
+        findUnique: jest.fn().mockResolvedValue({
+          id: 20,
+          salaId: 30,
+          horarioExibicao: now,
+          valorInteira: 25,
+          valorMeia: 12.5,
+        }),
+      },
+    } as unknown as PrismaService);
+    await expect(
+      service.quote({
+        ingressos: [
+          { sessaoId: 20, poltronaId: 40, tipo: TipoIngresso.INTEIRA },
+        ],
+      }),
+    ).rejects.toMatchObject({
+      status: 409,
+      response: { code: 'SESSAO_INICIADA' },
+    });
+  });
+
   const pedidoFindUnique = jest.fn();
   const pedidoFindMany = jest.fn();
   const pedidoUpdateMany = jest.fn();
@@ -122,6 +239,7 @@ describe('PedidosService', () => {
     const pedidoCreate = jest.fn().mockResolvedValue({ id: 99 });
     const pedidoResult = { id: 99, status: StatusPedido.ABERTO };
     const createTransactionClient = {
+      sessao: { count: jest.fn().mockResolvedValue(1) },
       pedido: {
         create: pedidoCreate,
         findUniqueOrThrow: jest.fn().mockResolvedValue(pedidoResult),
@@ -149,6 +267,7 @@ describe('PedidosService', () => {
           salaId: 30,
           valorInteira: 25,
           valorMeia: 12.5,
+          horarioExibicao: new Date(Date.now() + 60_000),
         }),
       },
       poltrona: { findUnique: poltronaFindUnique },
@@ -187,6 +306,7 @@ describe('PedidosService', () => {
           salaId: 30,
           valorInteira: 25,
           valorMeia: 12.5,
+          horarioExibicao: new Date(Date.now() + 60_000),
         }),
       },
       poltrona: {
@@ -230,6 +350,7 @@ describe('PedidosService', () => {
           salaId: 30,
           valorInteira: 25,
           valorMeia: 12.5,
+          horarioExibicao: new Date(Date.now() + 60_000),
         }),
       },
       poltrona: {

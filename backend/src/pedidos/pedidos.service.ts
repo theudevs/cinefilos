@@ -66,22 +66,8 @@ export class PedidosService {
       throw new NotFoundException('Usuário informado não existe.');
     }
 
-    this.validatePoltronasDuplicadas(createPedidoDto.ingressos);
-
-    const ingressos = await Promise.all(
-      createPedidoDto.ingressos.map((ingresso) =>
-        this.buildIngressoData(ingresso),
-      ),
-    );
-    const produtos = await Promise.all(
-      (createPedidoDto.produtos ?? []).map((produto) =>
-        this.buildProdutoData(produto),
-      ),
-    );
-    const valorTotal = [
-      ...ingressos.map((ingresso) => ingresso.valor),
-      ...produtos.map((produto) => produto.subtotal),
-    ].reduce((total, valor) => total + valor, 0);
+    const { ingressos, produtos, valorTotal } =
+      await this.prepare(createPedidoDto);
     const ocupacoes = ingressos
       .map(({ sessaoId, poltronaId }) => ({ sessaoId, poltronaId }))
       .sort(
@@ -92,6 +78,7 @@ export class PedidosService {
 
     try {
       return await this.prisma.$transaction(async (prisma) => {
+        await this.assertSessoesFuturas(prisma, ingressos);
         const pedido = await prisma.pedido.create({
           data: {
             userId,
@@ -137,6 +124,54 @@ export class PedidosService {
       }
 
       throw error;
+    }
+  }
+
+  async quote(dto: CreatePedidoDto) {
+    const { ingressos, produtos, valorTotal } = await this.prepare(dto);
+    return {
+      ingressos: ingressos.map((item) => ({
+        ...item,
+        valor: item.valor.toFixed(2),
+      })),
+      produtos: produtos.map((item) => ({
+        ...item,
+        valorUnitario: item.valorUnitario.toFixed(2),
+        subtotal: item.subtotal.toFixed(2),
+      })),
+      valorTotal: valorTotal.toFixed(2),
+    };
+  }
+
+  private async prepare(dto: CreatePedidoDto) {
+    this.validatePoltronasDuplicadas(dto.ingressos);
+    const ingressos = await Promise.all(
+      dto.ingressos.map((item) => this.buildIngressoData(item)),
+    );
+    const produtos = await Promise.all(
+      (dto.produtos ?? []).map((item) => this.buildProdutoData(item)),
+    );
+    const valorTotal = [
+      ...ingressos.map((item) => item.valor),
+      ...produtos.map((item) => item.subtotal),
+    ].reduce((total, value) => total + value, 0);
+    return { ingressos, produtos, valorTotal };
+  }
+
+  private async assertSessoesFuturas(
+    prisma: Pick<PrismaService, 'sessao'>,
+    ingressos: Array<{ sessaoId: number }>,
+  ) {
+    const now = new Date();
+    const ids = [...new Set(ingressos.map((item) => item.sessaoId))];
+    const valid = await prisma.sessao.count({
+      where: { id: { in: ids }, horarioExibicao: { gt: now } },
+    });
+    if (valid !== ids.length) {
+      throw new ConflictException({
+        code: 'SESSAO_INICIADA',
+        message: 'A sessão já começou. Escolha outro horário.',
+      });
     }
   }
 
@@ -249,6 +284,12 @@ export class PedidosService {
 
     if (!sessao) {
       throw new NotFoundException('Sessão informada não existe.');
+    }
+    if (sessao.horarioExibicao <= new Date()) {
+      throw new ConflictException({
+        code: 'SESSAO_INICIADA',
+        message: 'A sessão já começou. Escolha outro horário.',
+      });
     }
 
     const poltrona = await this.prisma.poltrona.findUnique({

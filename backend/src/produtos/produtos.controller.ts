@@ -7,11 +7,18 @@ import {
   Param,
   Delete,
   UseGuards,
+  Query,
+  BadRequestException,
 } from '@nestjs/common';
 import { ProdutosService } from './produtos.service';
 import { CreateProdutoDto } from './dto/create-produto.dto';
 import { UpdateProdutoDto } from './dto/update-produto.dto';
-import { ApiBearerAuth, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import {
+  ApiBearerAuth,
+  ApiOperation,
+  ApiResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 import { AuthGuard } from '@nestjs/passport';
 import { Roles } from '../auth/roles.decorator';
 import { RolesGuard } from '../auth/roles.guard';
@@ -35,8 +42,11 @@ export class ProdutosController {
 
   @Get()
   @ApiOperation({ summary: 'Listar todos os produtos' })
-  findAll() {
-    return this.produtosService.findAll();
+  findAll(@Query('ativo') ativo?: string) {
+    if (ativo !== undefined && ativo !== 'true') {
+      throw new BadRequestException('Filtro ativo deve ser true.');
+    }
+    return this.produtosService.findAll(ativo === 'true');
   }
 
   @Get(':id')

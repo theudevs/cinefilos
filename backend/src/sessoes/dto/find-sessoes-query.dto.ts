@@ -1,6 +1,6 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsDate, IsInt, IsOptional, IsPositive } from 'class-validator';
+import { IsDate, IsIn, IsInt, IsOptional, IsPositive } from 'class-validator';
 
 export class FindSessoesQueryDto {
   @ApiPropertyOptional({ example: 1, description: 'Filtrar sessões por filme' })
@@ -18,4 +18,12 @@ export class FindSessoesQueryDto {
   @Type(() => Date)
   @IsDate()
   data?: Date;
+
+  @ApiPropertyOptional({
+    enum: ['true', 'false'],
+    description: 'Somente horários futuros',
+  })
+  @IsOptional()
+  @IsIn(['true', 'false'])
+  disponiveis?: 'true' | 'false';
 }

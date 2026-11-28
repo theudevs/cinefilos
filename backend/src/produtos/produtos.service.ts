@@ -11,8 +11,9 @@ export class ProdutosService {
     return this.prisma.produto.create({ data: createProdutoDto });
   }
 
-  findAll() {
+  findAll(onlyActive = false) {
     return this.prisma.produto.findMany({
+      where: onlyActive ? { ativo: true } : undefined,
       orderBy: { nome: 'asc' },
     });
   }
