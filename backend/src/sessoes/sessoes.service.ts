@@ -1,4 +1,8 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateSessoeDto } from './dto/create-sessoe.dto';
 import { FindSessoesQueryDto } from './dto/find-sessoes-query.dto';
@@ -36,21 +40,43 @@ export class SessoesService {
   findAll(query: FindSessoesQueryDto = {}) {
     const dataInicio = query.data ? this.startOfDay(query.data) : undefined;
     const dataFim = query.data ? this.endOfDay(query.data) : undefined;
+    const onlyFuture = query.disponiveis === 'true';
+    const now = onlyFuture ? new Date() : undefined;
 
-    return this.prisma.sessao.findMany({
+    const search = this.prisma.sessao.findMany({
       where: {
         filmeId: query.filmeId,
         horarioExibicao:
           dataInicio && dataFim
-            ? {
-                gte: dataInicio,
-                lte: dataFim,
-              }
-            : undefined,
+            ? now && now > dataInicio
+              ? { gt: now, lte: dataFim }
+              : { gte: dataInicio, lte: dataFim }
+            : now
+              ? { gt: now }
+              : undefined,
       },
       include: this.includeRelations,
       orderBy: { horarioExibicao: 'asc' },
     });
+    if (!onlyFuture) return search;
+    return search.then((sessoes) =>
+      sessoes.map((sessao) => ({
+        ...sessao,
+        diaExibicao: this.cinemaDay(sessao.horarioExibicao),
+      })),
+    );
+  }
+
+  private cinemaDay(date: Date): string {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Sao_Paulo',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).formatToParts(date);
+    const value = (type: string) =>
+      parts.find((part) => part.type === type)?.value;
+    return `${value('year')}-${value('month')}-${value('day')}`;
   }
 
   findOne(id: number) {
@@ -125,7 +151,9 @@ export class SessoesService {
 
   private validateHorarioExibicao(horarioExibicao: Date) {
     if (horarioExibicao < new Date()) {
-      throw new BadRequestException('A data da sessão não pode ser retroativa.');
+      throw new BadRequestException(
+        'A data da sessão não pode ser retroativa.',
+      );
     }
   }
 
@@ -144,7 +172,8 @@ export class SessoesService {
         })
       : null;
 
-    const horarioExibicao = data.horarioExibicao ?? sessaoAtual?.horarioExibicao;
+    const horarioExibicao =
+      data.horarioExibicao ?? sessaoAtual?.horarioExibicao;
     const filmeId = data.filmeId ?? sessaoAtual?.filmeId;
     const salaId = data.salaId ?? sessaoAtual?.salaId;
 
@@ -152,7 +181,9 @@ export class SessoesService {
       return;
     }
 
-    const filme = await this.prisma.filme.findUnique({ where: { id: filmeId } });
+    const filme = await this.prisma.filme.findUnique({
+      where: { id: filmeId },
+    });
 
     if (!filme) {
       throw new BadRequestException('Filme informado não existe.');

@@ -54,6 +54,9 @@ export const ModelName = {
   User: 'User',
   Sala: 'Sala',
   Filme: 'Filme',
+  FilmeOutbox: 'FilmeOutbox',
+  FilmeNotificacao: 'FilmeNotificacao',
+  FilmeEventoRejeitado: 'FilmeEventoRejeitado',
   Sessao: 'Sessao',
   Poltrona: 'Poltrona',
   Ingresso: 'Ingresso',
@@ -121,6 +124,46 @@ export const FilmeScalarFieldEnum = {
 } as const
 
 export type FilmeScalarFieldEnum = (typeof FilmeScalarFieldEnum)[keyof typeof FilmeScalarFieldEnum]
+
+
+export const FilmeOutboxScalarFieldEnum = {
+  eventId: 'eventId',
+  filmeId: 'filmeId',
+  tipo: 'tipo',
+  versao: 'versao',
+  payload: 'payload',
+  criadoEm: 'criadoEm',
+  publicadoEm: 'publicadoEm',
+  tentativas: 'tentativas',
+  proximaTentativaEm: 'proximaTentativaEm',
+  leaseAte: 'leaseAte',
+  leaseId: 'leaseId'
+} as const
+
+export type FilmeOutboxScalarFieldEnum = (typeof FilmeOutboxScalarFieldEnum)[keyof typeof FilmeOutboxScalarFieldEnum]
+
+
+export const FilmeNotificacaoScalarFieldEnum = {
+  eventId: 'eventId',
+  filmeId: 'filmeId',
+  titulo: 'titulo',
+  ocorridoEm: 'ocorridoEm',
+  projetadoEm: 'projetadoEm',
+  offset: 'offset'
+} as const
+
+export type FilmeNotificacaoScalarFieldEnum = (typeof FilmeNotificacaoScalarFieldEnum)[keyof typeof FilmeNotificacaoScalarFieldEnum]
+
+
+export const FilmeEventoRejeitadoScalarFieldEnum = {
+  topico: 'topico',
+  particao: 'particao',
+  offset: 'offset',
+  motivo: 'motivo',
+  recebidoEm: 'recebidoEm'
+} as const
+
+export type FilmeEventoRejeitadoScalarFieldEnum = (typeof FilmeEventoRejeitadoScalarFieldEnum)[keyof typeof FilmeEventoRejeitadoScalarFieldEnum]
 
 
 export const SessaoScalarFieldEnum = {
@@ -223,6 +266,13 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
@@ -237,4 +287,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

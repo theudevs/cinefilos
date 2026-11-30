@@ -33,6 +33,21 @@ export type Sala = Prisma.SalaModel
  */
 export type Filme = Prisma.FilmeModel
 /**
+ * Model FilmeOutbox
+ * 
+ */
+export type FilmeOutbox = Prisma.FilmeOutboxModel
+/**
+ * Model FilmeNotificacao
+ * 
+ */
+export type FilmeNotificacao = Prisma.FilmeNotificacaoModel
+/**
+ * Model FilmeEventoRejeitado
+ * 
+ */
+export type FilmeEventoRejeitado = Prisma.FilmeEventoRejeitadoModel
+/**
  * Model Sessao
  * 
  */

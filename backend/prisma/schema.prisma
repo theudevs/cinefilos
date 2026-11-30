@@ -65,6 +65,41 @@ model Filme {
   updatedAt DateTime @updatedAt
 }
 
+model FilmeOutbox {
+  eventId            String    @id @db.Uuid
+  filmeId            Int
+  tipo               String
+  versao             Int
+  payload            Json
+  criadoEm           DateTime  @default(now())
+  publicadoEm        DateTime?
+  tentativas         Int       @default(0)
+  proximaTentativaEm DateTime  @default(now())
+  leaseAte           DateTime?
+  leaseId            String?   @db.Uuid
+
+  @@index([publicadoEm, proximaTentativaEm, leaseAte])
+}
+
+model FilmeNotificacao {
+  eventId     String   @id @db.Uuid
+  filmeId     Int
+  titulo      String
+  ocorridoEm  DateTime
+  projetadoEm DateTime @default(now())
+  offset      BigInt   @unique
+}
+
+model FilmeEventoRejeitado {
+  topico     String
+  particao   Int
+  offset     BigInt
+  motivo     String
+  recebidoEm DateTime @default(now())
+
+  @@id([topico, particao, offset])
+}
+
 enum GeneroFilme {
   ACAO
   COMEDIA

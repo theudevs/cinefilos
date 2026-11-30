@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "Cinéfilos",
+    "slug": "cinefilos-mobile",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.cinefilos.mobile"
+    },
+    "plugins": ["expo-secure-store"]
+  }
+}

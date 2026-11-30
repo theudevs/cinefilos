@@ -1,4 +1,5 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
+import { buildFilmeCadastrado } from '../notificacoes/filme-cadastrado.event';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateFilmeDto } from './dto/create-filme.dto';
 import { UpdateFilmeDto } from './dto/update-filme.dto';
@@ -8,7 +9,22 @@ export class FilmesService {
   constructor(private prisma: PrismaService) {}
 
   create(createFilmeDto: CreateFilmeDto) {
-    return this.prisma.filme.create({ data: createFilmeDto });
+    return this.prisma.$transaction(async (tx) => {
+      const filme = await tx.filme.create({ data: createFilmeDto });
+      const evento = buildFilmeCadastrado(filme);
+
+      await tx.filmeOutbox.create({
+        data: {
+          eventId: evento.eventId,
+          filmeId: filme.id,
+          tipo: evento.type,
+          versao: evento.version,
+          payload: evento,
+        },
+      });
+
+      return filme;
+    });
   }
 
   findAll() {
